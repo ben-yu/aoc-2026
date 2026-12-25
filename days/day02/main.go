@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-
 func part1(input string) int {
 	waypoints := []rune("roygbv")
 
@@ -47,7 +46,7 @@ func part2(input string) int {
 		best_dist := 0
 		best_i := i
 		for j, b := range instr[i+1:] {
-			cur_dist := rune_dist(a,b)
+			cur_dist := rune_dist(a, b)
 			if cur_dist > best_dist {
 				best_dist = cur_dist
 				best_i = i + 1 + j

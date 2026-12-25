@@ -1,8 +1,17 @@
+TARGETS := new input run test bench testall vet
+
+# Allow `make run 5` as shorthand for `make run DAY=5`.
+ARGDAY := $(firstword $(filter-out $(TARGETS),$(MAKECMDGOALS)))
+ifneq ($(ARGDAY),)
+DAY := $(ARGDAY)
+$(ARGDAY): ;@:
+endif
+
 DAY ?= $(shell TZ=America/New_York date +%-d)
 DD := $(shell printf "%02d" $(DAY))
 DIR := days/day$(DD)
 
-.PHONY: new input run test bench testall vet
+.PHONY: $(TARGETS)
 
 new:      ## scaffold today's (or DAY=N) folder and fetch input
 	@./scripts/new.sh $(DAY)
@@ -23,4 +32,5 @@ testall:
 	@go test ./...
 
 vet:
-	@go vet ./... && gofmt -l .
+	@go vet ./...
+	@out=$$(gofmt -l .); if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi

@@ -10,7 +10,7 @@ func shortestRepeating(s string) string {
 	const wildcard = '?'
 	n := len(s)
 
-	nextLen:
+nextLen:
 	for L := 1; L <= n; L++ {
 		pattern := make([]byte, L)
 

@@ -35,7 +35,7 @@ func part2(input string) int {
 	for i := range len(grid) {
 		for j := range len(grid[i]) {
 			if grid[i][j] == '#' {
-				pointSet[Point{i,j}] = true
+				pointSet[Point{i, j}] = true
 			}
 		}
 	}
